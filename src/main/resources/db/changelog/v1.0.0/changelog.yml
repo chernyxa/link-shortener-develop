@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: release/1.0.0
+      author: "igor"
+      changes:
+        - tagDatabase:
+            tag: release/1.0.0
+  - include:
+      file: 01.create_link_info.yml
+      relativeToChangelogFile: true
+  - include:
+      file: 02.add-extensions.yml
+      relativeToChangelogFile: true
+  - include:
+      file: 03.create_link_info_indexes.yml
+      relativeToChangelogFile: true
+  - include:
+      file: 04.create_shedlock.yml
+      relativeToChangelogFile: true

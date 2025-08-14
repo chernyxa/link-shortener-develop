@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: 03.create_link_info_indexes
+      author: igor
+      runInTransaction: false
+      changes:
+        - sql:
+            dbms: postgresql
+            stripComments: true
+            sql: >
+              CREATE INDEX CONCURRENTLY link_info_link_gin_idx
+                ON link_shortener.link_info
+                USING GIN (lower(link) gin_trgm_ops);
+        - sql:
+            dbms: postgresql
+            stripComments: true
+            sql: >
+              CREATE INDEX CONCURRENTLY link_info_description_gin_idx
+                ON link_shortener.link_info
+                USING GIN (lower(description) gin_trgm_ops);
+        - sql:
+            dbms: postgresql
+            stripComments: true
+            sql: >
+              CREATE INDEX CONCURRENTLY link_info_end_time_idx
+                ON link_shortener.link_info(end_time);

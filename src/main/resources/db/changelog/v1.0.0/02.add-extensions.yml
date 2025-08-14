@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 02.add-extensions.yml
+      author: igor
+      runInTransaction: false
+      changes:
+        - sql:
+            dbms: postgresql
+            splitStatements: false
+            stripComments: true
+            sql: |
+              CREATE EXTENSION IF NOT EXISTS pg_trgm;
+              CREATE EXTENSION IF NOT EXISTS btree_gin;
